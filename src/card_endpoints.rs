@@ -16,7 +16,7 @@
 //! - `POST /v1/scheme/acknowledge` - the receiving scheme acknowledgement (PAY-1)
 
 use axum::extract::State;
-use axum::http::StatusCode;
+use axum::http::{HeaderMap, StatusCode};
 use axum::Json;
 use serde_json::{json, Value};
 
@@ -70,14 +70,14 @@ fn field(req: &Value, key: &str, fallback: &str) -> String {
               (status = 422, description = "Unknown scene or malformed field")))]
 pub async fn iso8583_authorise(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(req): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "iso8583").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "iso8583")
+            .await
+    {
+        return Err((status, msg));
     }
 
     use crate::iso8583_simulator::{
@@ -134,14 +134,14 @@ pub async fn iso8583_authorise(
               (status = 422, description = "Unknown scene or malformed field")))]
 pub async fn iso20022_authorise(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(req): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "iso20022-card").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "iso20022-card")
+            .await
+    {
+        return Err((status, msg));
     }
 
     use crate::card_transaction_simulator::{
@@ -202,14 +202,14 @@ pub async fn iso20022_authorise(
               (status = 422, description = "Unknown scene or malformed field")))]
 pub async fn debit_authorise(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(req): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "debit-rail").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "debit-rail")
+            .await
+    {
+        return Err((status, msg));
     }
 
     use crate::debit_rail_simulator::{
@@ -266,14 +266,14 @@ pub async fn debit_authorise(
               (status = 422, description = "Malformed card id")))]
 pub async fn wallet_token_issue(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(req): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "wallet-token").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "wallet-token")
+            .await
+    {
+        return Err((status, msg));
     }
 
     use crate::wallet_token_simulator::{issue_token, TokenRequest};
@@ -325,14 +325,14 @@ pub async fn wallet_token_issue(
               (status = 422, description = "Unknown channel or invalid acknowledgement")))]
 pub async fn scheme_acknowledge(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(req): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "scheme").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "scheme")
+            .await
+    {
+        return Err((status, msg));
     }
 
     use crate::scheme_simulator::{
