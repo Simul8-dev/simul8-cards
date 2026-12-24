@@ -1,0 +1,159 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Simul8:Cards",
+    "description": "Simul8:Cards - the card network, scheme and token service provider simulator",
+    "license": {
+      "name": "MIT OR Apache-2.0",
+      "identifier": "MIT OR Apache-2.0"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/debit/authorise": {
+      "post": {
+        "tags": [
+          "cards"
+        ],
+        "summary": "`POST /v1/debit/authorise` - play one scheme debit rail scene (CARD-3).",
+        "description": "# Errors\nReturns 422 when the scene word is unknown or a value does not fit.",
+        "operationId": "debit_authorise",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Debit rail scene played"
+          },
+          "422": {
+            "description": "Unknown scene or malformed field"
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "`GET /v1/health` - liveness probe.",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Service is alive"
+          }
+        }
+      }
+    },
+    "/v1/iso20022/authorise": {
+      "post": {
+        "tags": [
+          "cards"
+        ],
+        "summary": "`POST /v1/iso20022/authorise` - play one ISO 20022 card transaction scene (CARD-2).",
+        "description": "# Errors\nReturns 422 when the scene word is unknown or the amount/currency is invalid.",
+        "operationId": "iso20022_authorise",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Card transaction scene played"
+          },
+          "422": {
+            "description": "Unknown scene or malformed field"
+          }
+        }
+      }
+    },
+    "/v1/iso8583/authorise": {
+      "post": {
+        "tags": [
+          "cards"
+        ],
+        "summary": "`POST /v1/iso8583/authorise` - play one ISO 8583 authorization scene (CARD-1).",
+        "description": "# Errors\nReturns 422 when the scene word is unknown or a value does not fit its\nfield.",
+        "operationId": "iso8583_authorise",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Authorization scene played"
+          },
+          "422": {
+            "description": "Unknown scene or malformed field"
+          }
+        }
+      }
+    },
+    "/v1/scheme/acknowledge": {
+      "post": {
+        "tags": [
+          "cards"
+        ],
+        "summary": "`POST /v1/scheme/acknowledge` - the receiving scheme acknowledgement (PAY-1).",
+        "description": "# Errors\nReturns 422 when the channel is unknown or the acknowledgement fails the\nvalidator.",
+        "operationId": "scheme_acknowledge",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Acknowledgement produced"
+          },
+          "422": {
+            "description": "Unknown channel or invalid acknowledgement"
+          }
+        }
+      }
+    },
+    "/v1/wallet-token/issue": {
+      "post": {
+        "tags": [
+          "cards"
+        ],
+        "summary": "`POST /v1/wallet-token/issue` - issue a device wallet token (CARD-4).",
+        "description": "# Errors\nReturns 422 when the card id is not a UUID.",
+        "operationId": "wallet_token_issue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Token issued or refused"
+          },
+          "422": {
+            "description": "Malformed card id"
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}
