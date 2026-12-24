@@ -46,7 +46,13 @@ pub async fn build_state(core: sentin8::shell::ServiceCore) -> anyhow::Result<Ap
             simul8::contracts::SimulatorFamily::Cards,
             SIMULATORS,
             SCHEMA,
-        )),
+        )
+            .declaring(simul8::contracts::ProviderConfigDeclaration {
+                provider_kind: "card_network".to_string(),
+                config_keys: vec!["base_url".to_string()],
+                target: "payments.integrations.base_url".to_string(),
+                description: "A payments integration base URL pointing at the simulator".to_string(),
+            })),
         pool: core.pool.clone(),
         shell_config: core.config.clone(),
         workload_registry,
