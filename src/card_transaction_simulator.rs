@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Bank8:Payments
 // SPDX-License-Identifier: Apache-2.0
 
-//! The ISO 20022 card transaction simulator's script (SIM-2, DESIGN.md "The
+//! The ISO 20022 card transaction simulator's script (DESIGN.md "The
 //! ISO 20022 card transaction simulator").
 //!
 //! The same card flows as the ISO 8583 simulator, carried as ISO 20022 card

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Bank8:Payments
 // SPDX-License-Identifier: Apache-2.0
 
-//! The outbound scheme simulator's script (SIM-6, DESIGN.md "The outbound
+//! The outbound scheme simulator's script (DESIGN.md "The outbound
 //! scheme simulator").
 //!
 //! The simulator plays the receiving scheme for a transfer the bank sends out:
